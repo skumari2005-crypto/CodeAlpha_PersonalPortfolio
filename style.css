@@ -1,337 +1,855 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Sweta Kumari, CSE - Data Science student">
-    <title>SWETA KUMARI | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+/* ===== GLOBAL THEME ===== */
 
-    <!-- NAVBAR -->
-    <nav>
-        <h2>Sweta.</h2>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#learning">Learning</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+:root {
+    --bg: #170d20;
+    --section-bg: #21132d;
+    --card-bg: #2c1b38;
+    --border: #553663;
+    --pink: #f472c6;
+    --purple: #b57aff;
+    --blue: #38bdf8;
+    --green: #4ade80;
+    --accent: #f472c6;
+    --text: #fff7ff;
+    --muted: #e0cce8;
+    --nav-offset: 110px;
 
-    <!-- HOME -->
-    <section id="home">
-        <div class="home-content">
-            <p class="hello">Hello, I'm</p>
+    --gradient: linear-gradient(
+        110deg,
+        #f472c6,
+        #b57aff,
+        #38bdf8,
+        #4ade80
+    );
+}
 
-            <h1><span>Sweta Kumari</span></h1>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-            <h3 id="typing-text"></h3>
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-offset);
+}
 
-            <p class="intro">
-            Welcome to My Portfolio!
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
 
-            A passionate learner who enjoys exploring innovative ideas, creating meaningful solutions,
-            and presenting technology through creativity and purpose.
+img {
+    max-width: 100%;
+}
 
-            Let's Explore My Journey!
-            </p>
+button {
+    font: inherit;
+}
 
-            <div class="home-buttons">
-                <a href="#projects">View Projects</a>
+h1, h2, h3, h4, p, a {
+    overflow-wrap: break-word;
+}
 
-                <a href="https://github.com/skumari2005-crypto"
-                   class="github-btn"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    GitHub
-                </a>
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 5px;
+}
 
-                <a href="https://www.linkedin.com/in/swetakumari2005/"
-                   class="linkedin-btn"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    LinkedIn
-                </a>
-            </div>
-        </div>
 
-        <div class="home-image">
-            <img src="profile.jpg" alt="Sweta Kumari">
-        </div>
-    </section>
+/* ===== NAVBAR ===== */
 
-    <!-- ABOUT -->
-    <section id="about">
-        <h2>About Me</h2>
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(23, 13, 32, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
 
-        <p>
-            I am a third-year B.Tech student pursuing Computer Science and Engineering (Data Science)
-            at MCKV Institute of Engineering.I am passionate about exploring the fields of Software Development 
-            and Data Analytics, with a keen interest in building meaningful digital solutions and working with 
-            data-driven technologies.Through hands-on projects like BrandGuard AI and SkillPath, I have explored
-            practical applications of web technologies, AI-powered solutions, and problem-solving approaches. 
-            These experiences have helped me understand how technology can be used to address real-world challenges.
-            I am continuously expanding my technical knowledge, strengthening my development skills, and exploring
-            new technologies to grow as a future software and data professional.
-        </p>
-    </section>
+nav h2 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
 
-    <!-- SKILLS -->
-    <section id="skills">
-        <h2>My Skills</h2>
+nav ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    list-style: none;
+}
 
-        <div class="skills-container">
+nav ul li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    position: relative;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+}
 
-            <div class="skill-category">
-                <h3>Programming Languages</h3>
-                <p>C Programming</p>
-                <p>Python</p>
-            </div>
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 0;
+    height: 2px;
+    background: var(--gradient);
+    transition: width 0.3s;
+}
 
-            <div class="skill-category">
-                <h3>Web Development Skills</h3>
-                <p>HTML</p>
-                <p>CSS</p>
-                <p>JavaScript</p>
-            </div>
+nav ul li a:hover,
+nav ul li a.active-link {
+    color: var(--pink);
+}
 
-            <div class="skill-category">
-                <h3>Database</h3>
-                <p>SQL</p>
-                <p>SQLite</p>
-            </div>
+nav ul li a:hover::after,
+nav ul li a.active-link::after {
+    width: 100%;
+}
 
-            <div class="skill-category">
-                <h3>Core Concepts</h3>
-                <p>DSA Fundamentals</p>
-                <p>OOPs</p>
-            </div>
 
-            <div class="skill-category">
-                <h3>Tools &amp; Platforms</h3>
-                <p>GitHub</p>
-                <p>VS Code</p>
-                <p>Jupyter Notebook</p>
-                <p>Render</p>
-                <p>MS Excel</p>
-            </div>
+/* ===== HOME SECTION ===== */
 
-            <div class="skill-category">
-                <h3>Soft Skills</h3>
-                <p>Communication Skills</p>
-                <p>Presentation Skills</p>
-                <p>Teamwork &amp; Collaboration</p>
-                <p>Problem-Solving</p>
-                <p>Adaptability &amp; Willingness to Learn</p>
-            </div>
+#home {
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 50px;
+    padding: 60px 8%;
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(244, 114, 198, 0.10),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(56, 189, 248, 0.10),
+            transparent 35%
+        ),
+        var(--bg);
+}
 
-        </div>
-    </section>
+.home-content {
+    width: 100%;
+    max-width: 700px;
+    min-width: 0;
+}
 
-    <!-- CURRENTLY LEARNING -->
-    <section id="learning">
-        <h2>Currently Learning</h2>
+.hello {
+    color: var(--pink);
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
 
-        <div class="learning-container">
+.home-content h1 {
+    font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
 
-            <div class="learning-card">
-                <h3>SQL</h3>
-                <p>
-                    Learning database concepts, queries and data handling.
-                </p>
-            </div>
+.home-content h1 span {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
 
-            <div class="learning-card">
-                <h3>OOPs</h3>
-                <p>
-                    Strengthening object-oriented programming concepts
-                    and their practical applications.
-                </p>
-            </div>
+.home-content h3 {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.6rem;
+    line-height: 1.4;
+    min-height: 37px;
+    margin-bottom: 20px;
+}
 
-            <div class="learning-card">
-                <h3>DSA</h3>
-                <p>
-                    Improving problem-solving through data structures
-                    such as stacks, queues and trees.
-                </p>
-            </div>
+.intro {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 1.06rem;
+    margin-bottom: 30px;
+}
 
-        </div>
-    </section>
 
-    <!-- EDUCATION -->
-    <section id="education">
-        <h2>Education</h2>
+/* ===== BUTTONS ===== */
 
-        <div class="education-card">
-            <h3>B.Tech in Computer Science &amp; Engineering</h3>
-            <p class="college">MCKV Institute of Engineering College</p>
-            <p>Specialization: Data Science</p>
-            <p>Expected Graduation: 2028</p>
-        </div>
-    </section>
+.home-buttons,
+.project-buttons,
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
 
-    <!-- PROJECTS -->
-    <section id="projects">
-        <h2>My Projects</h2>
+.home-buttons a,
+.project-buttons a,
+.contact-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 22px;
+    background: var(--gradient);
+    color: #170d20;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
 
-        <div class="project-container">
+.home-buttons a:hover,
+.project-buttons a:hover,
+.contact-links a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(181, 122, 255, 0.25);
+}
 
-            <!-- BRANDGUARD AI -->
-            <div class="project-card">
-                <h3>BrandGuard AI</h3>
+.home-buttons .github-btn,
+.home-buttons .linkedin-btn,
+.project-buttons .code-btn {
+    background: transparent;
+    color: var(--pink);
+    border: 2px solid var(--purple);
+}
 
-                <p>
-                    An AI-powered brand governance platform that checks digital
-                    content against approved brand guidelines, identifies
-                    inconsistencies and suggests improvements. Developed as an
-                    individual project for CodeTitan India 2026.
-                </p>
+.home-buttons .github-btn:hover,
+.home-buttons .linkedin-btn:hover,
+.project-buttons .code-btn:hover {
+    background: var(--gradient);
+    color: #170d20;
+}
 
-                <div class="project-tech">
-                    <span>Python</span>
-                    <span>Flask</span>
-                    <span>SQLite</span>
-                    <span>Gemini AI</span>
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                </div>
 
-                <div class="project-buttons">
-                    <a href="https://brandguard-ai-doaa.onrender.com/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Live Demo
-                    </a>
+/* ===== PROFILE PHOTO ===== */
 
-                    <a href="https://github.com/skumari2005-crypto/BrandGuard_AI"
-                       class="code-btn"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        GitHub Code
-                    </a>
-                </div>
-            </div>
+.home-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+}
 
-            <!-- SKILLPATH -->
-            <div class="project-card">
-                <h3>SkillPath</h3>
+.home-image img {
+    display: block;
+    width: min(350px, 100%);
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 50%;
+    border: 4px solid var(--purple);
+    box-shadow:
+        0 0 15px rgba(244, 114, 198, 0.30),
+        0 0 30px rgba(181, 122, 255, 0.22),
+        0 0 40px rgba(56, 189, 248, 0.16),
+        0 0 50px rgba(74, 222, 128, 0.10);
+    transition: transform 0.3s;
+}
 
-                <p>
-                    A personalized career and skill-gap navigator that helps
-                    users explore career options and assess their readiness
-                    through an interactive questionnaire.
-                </p>
+.home-image img:hover {
+    transform: scale(1.03);
+}
 
-                <div class="project-tech">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                </div>
 
-                <div class="project-buttons">
-                    <a href="https://skumari2005-crypto.github.io/SkillPath/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Live Demo
-                    </a>
+/* ===== GENERAL SECTIONS ===== */
 
-                    <a href="https://github.com/skumari2005-crypto/SkillPath"
-                       class="code-btn"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        GitHub Code
-                    </a>
-                </div>
-            </div>
+#about,
+#skills,
+#education,
+#learning,
+#projects,
+#contact {
+    padding: 90px 8%;
+    text-align: center;
+    scroll-margin-top: var(--nav-offset);
+}
 
-            <!-- CALCULATOR APP -->
-            <div class="project-card">
-                <h3>Calculator App</h3>
+#about,
+#education,
+#projects {
+    background: var(--section-bg);
+}
 
-                <p>
-                    An interactive calculator developed using HTML, CSS and
-                    JavaScript. It supports basic arithmetic operations through
-                    a simple and user-friendly interface.
-                </p>
+#skills,
+#learning,
+#contact {
+    background: var(--bg);
+}
 
-                <div class="project-tech">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                </div>
+section h2 {
+    display: inline-block;
+    position: relative;
+    font-size: clamp(2rem, 3vw, 2.4rem);
+    line-height: 1.25;
+    margin-bottom: 45px;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
 
-                <div class="project-buttons">
-                    <a href="https://skumari2005-crypto.github.io/CodeAlpha_Calculator/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Live Demo
-                    </a>
+section h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -12px;
+    transform: translateX(-50%);
+    width: 65px;
+    height: 3px;
+    background: var(--gradient);
+    border-radius: 10px;
+}
 
-                    <a href="https://github.com/skumari2005-crypto/CodeAlpha_Calculator"
-                       class="code-btn"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        GitHub Code
-                    </a>
-                </div>
-            </div>
 
-        </div>
-    </section>
+/* ===== SHARED CARDS ===== */
 
-    <!-- CONTACT -->
-    <section id="contact">
-        <h2>Contact Me</h2>
+#about p,
+.skill-card,
+.skill-category,
+.education-card,
+.learning-card,
+.project-card {
+    min-width: 0;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition:
+        transform 0.3s,
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
 
-        <p>
-            Have a project opportunity or want to connect?
-            Feel free to reach out. I would be happy to connect
-            and discuss ideas, opportunities and collaboration.
-        </p>
+#about p:hover,
+.skill-card:hover,
+.skill-category:hover,
+.education-card:hover,
+.learning-card:hover,
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+    box-shadow:
+        0 8px 25px rgba(244, 114, 198, 0.10),
+        0 8px 25px rgba(56, 189, 248, 0.08);
+}
 
-        <div class="contact-links">
 
-            <!-- Add your phone number later -->
+/* ===== ABOUT ===== */
 
-            <a href="mailto:skumari21012005@gmail.com">
-                Email
-            </a>
+#about p {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: center;
+}
 
-            <a href="https://www.linkedin.com/in/swetakumari2005/"
-               target="_blank"
-               rel="noopener noreferrer">
-                LinkedIn
-            </a>
 
-            <a href="https://github.com/skumari2005-crypto"
-               target="_blank"
-               rel="noopener noreferrer">
-                GitHub
-            </a>
+/* ===== SKILLS ===== */
 
-        </div>
-    </section>
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 950px;
+    margin: auto;
+}
 
-    <!-- FOOTER -->
-    <footer>
-        <p>
-            &copy; <span id="current-year"></span>
-            Sweta Kumari. All Rights Reserved.
-        </p>
-    </footer>
+.skill-card,
+.skill-category {
+    width: 100%;
+    padding: 28px;
+    text-align: center;
+}
 
-    <!-- BACK TO TOP BUTTON -->
-    <button id="top-btn" aria-label="Back to top">↑</button>
+.skill-card h3,
+.skill-category h3 {
+    font-size: 1.35rem;
+    margin-bottom: 15px;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
 
-    <script src="script.js"></script>
-</body>
-</html>
+.skill-card p,
+.skill-category p {
+    color: var(--muted);
+    font-size: 1rem;
+    margin: 10px 0;
+}
+
+
+/* ===== LEARNING ===== */
+
+.learning-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.learning-card {
+    width: 280px;
+    max-width: 100%;
+    padding: 28px;
+}
+
+.learning-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.learning-card p {
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+
+/* ===== EDUCATION ===== */
+
+.education-card {
+    max-width: 700px;
+    margin: auto;
+    padding: 32px;
+}
+
+.education-card h3 {
+    color: var(--purple);
+    font-size: 1.45rem;
+    margin-bottom: 10px;
+}
+
+.education-card h4 {
+    color: var(--blue);
+    font-size: 1.15rem;
+    margin-bottom: 15px;
+}
+
+.education-card p {
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+.education-card .college {
+    color: var(--green);
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+
+/* ===== PROJECTS ===== */
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 28px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 28px;
+    text-align: left;
+    border-top: 3px solid var(--pink);
+}
+
+.project-card:nth-child(4n + 1) {
+    border-top-color: var(--pink);
+}
+
+.project-card:nth-child(4n + 2) {
+    border-top-color: var(--purple);
+}
+
+.project-card:nth-child(4n + 3) {
+    border-top-color: var(--blue);
+}
+
+.project-card:nth-child(4n + 4) {
+    border-top-color: var(--green);
+}
+
+.project-card h3 {
+    font-size: 1.55rem;
+    line-height: 1.3;
+    margin-bottom: 15px;
+    color: var(--pink);
+}
+
+.project-card:nth-child(4n + 2) h3 {
+    color: var(--purple);
+}
+
+.project-card:nth-child(4n + 3) h3 {
+    color: var(--blue);
+}
+
+.project-card:nth-child(4n + 4) h3 {
+    color: var(--green);
+}
+
+.project-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: auto;
+    margin-bottom: 22px;
+}
+
+.project-tech span {
+    max-width: 100%;
+    padding: 6px 11px;
+    background: #1c1027;
+    color: var(--pink);
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--purple);
+    border-radius: 6px;
+}
+
+.project-tech span:nth-child(4n + 1) {
+    color: var(--pink);
+    border-color: var(--pink);
+}
+
+.project-tech span:nth-child(4n + 2) {
+    color: var(--purple);
+    border-color: var(--purple);
+}
+
+.project-tech span:nth-child(4n + 3) {
+    color: var(--blue);
+    border-color: var(--blue);
+}
+
+.project-tech span:nth-child(4n + 4) {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.project-buttons {
+    gap: 12px;
+}
+
+.project-buttons a {
+    flex: 1 1 130px;
+    min-width: 0;
+    padding: 10px 14px;
+    border-radius: 7px;
+}
+
+
+/* ===== CONTACT ===== */
+
+#contact p {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.contact-links {
+    justify-content: center;
+}
+
+
+/* ===== FOOTER ===== */
+
+footer {
+    padding: 24px;
+    background: var(--section-bg);
+    color: var(--muted);
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+
+/* ===== SCROLL REVEAL ===== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.active,
+.reveal:focus-within {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ===== BACK TO TOP ===== */
+
+#top-btn {
+    display: none;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 46px;
+    height: 46px;
+    z-index: 999;
+    background: var(--gradient);
+    color: #170d20;
+    border: none;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(181, 122, 255, 0.25);
+}
+
+#top-btn.show {
+    display: block;
+}
+
+
+/* ===== TABLET ===== */
+
+@media (max-width: 950px) {
+    nav {
+        padding: 18px 5%;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 14px;
+    }
+
+    #home {
+        padding: 55px 5%;
+        gap: 30px;
+    }
+
+    .home-image img {
+        width: min(280px, 100%);
+    }
+}
+
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 768px) {
+    :root {
+        --nav-offset: 170px;
+    }
+
+    nav {
+        flex-direction: column;
+        padding: 14px 5%;
+        gap: 8px;
+    }
+
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px 13px;
+    }
+
+    nav ul li a {
+        font-size: 0.9rem;
+    }
+
+    #home {
+        min-height: auto;
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+        padding: 45px 5% 65px;
+        gap: 30px;
+    }
+
+    .home-content {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .home-content h1 {
+        font-size: 2.4rem;
+    }
+
+    .home-content h3 {
+        font-size: 1.3rem;
+    }
+
+    .intro {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1rem;
+    }
+
+    .home-buttons {
+        justify-content: center;
+    }
+
+    .home-image {
+        grid-row: 1;
+    }
+
+    .home-image img {
+        width: min(230px, 100%);
+    }
+
+    #about,
+    #skills,
+    #education,
+    #learning,
+    #projects,
+    #contact {
+        padding: 65px 5%;
+    }
+
+    #about p {
+        padding: 22px;
+        font-size: 1rem;
+    }
+
+    .skills-container {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 400px;
+    }
+
+    .education-card {
+        padding: 25px;
+    }
+
+    .project-container {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 550px;
+    }
+
+    .project-card {
+        padding: 24px;
+    }
+
+    .contact-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-links a {
+        width: 200px;
+        max-width: 100%;
+    }
+
+    #top-btn {
+        right: 18px;
+        bottom: 18px;
+    }
+}
+
+
+/* ===== SMALL MOBILE ===== */
+
+@media (max-width: 480px) {
+    .home-content h1 {
+        font-size: 2rem;
+    }
+
+    .home-content h3 {
+        font-size: 1.15rem;
+    }
+
+    .home-buttons a {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+
+    .home-image img {
+        width: min(205px, 100%);
+    }
+
+    .project-card {
+        padding: 20px;
+    }
+
+    .project-buttons {
+        flex-direction: column;
+    }
+
+    .project-buttons a {
+        flex: none;
+        width: 100%;
+    }
+}
+
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* ===== CARD SPACING ===== */
+
+#about p {
+    margin-bottom: 25px;
+}
+
+.skills-container {
+    gap: 25px;
+}
+
+.project-container {
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.skill-card,
+.skill-category {
+    margin-bottom: 10px;
+}
