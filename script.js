@@ -1,6 +1,7 @@
-// Typing Animation
 
-const text = "CSE - Data Science Student";
+/* ===== TYPING ANIMATION ===== */
+
+const text = "CSE - Data Science student";
 const typingText = document.getElementById("typing-text");
 
 let index = 0;
@@ -16,10 +17,10 @@ function typeText() {
 typeText();
 
 
-// Scroll Reveal Animation
+/* ===== SCROLL REVEAL ANIMATION ===== */
 
 const sections = document.querySelectorAll(
-    "#about, #skills, #education, #learning, #projects, #contact"
+    "#about, #skills, #learning, #education, #projects, #contact"
 );
 
 sections.forEach(section => {
@@ -40,7 +41,7 @@ window.addEventListener("scroll", revealSections);
 window.addEventListener("load", revealSections);
 
 
-// Active Navbar Link
+/* ===== ACTIVE NAVBAR LINK ===== */
 
 const navLinks = document.querySelectorAll("nav ul li a");
 const pageSections = document.querySelectorAll("section[id]");
@@ -66,7 +67,7 @@ window.addEventListener("scroll", updateActiveLink);
 window.addEventListener("load", updateActiveLink);
 
 
-// Back To Top Button
+/* ===== BACK TO TOP BUTTON ===== */
 
 const topButton = document.getElementById("top-btn");
 
@@ -85,4 +86,13 @@ if (topButton) {
             behavior: "smooth"
         });
     });
+}
+
+
+/* ===== CURRENT YEAR IN FOOTER ===== */
+
+const currentYear = document.getElementById("current-year");
+
+if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
 }
